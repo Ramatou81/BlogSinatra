@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des articles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- En-tête -->
+  <header class="w-full bg-white bg-opacity-80 shadow-lg py-4">
+    <div class="container mx-auto flex items-center justify-between px-4">
+      <h1 class="text-3xl font-bold text-indigo-800">Mon Blog</h1>
+      
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="flex-grow container mx-auto px-6 py-8">
+    <div class="text-center mb-10">
+      <h2 class="text-4xl font-extrabold text-white mb-4">Liste des articles</h2>
+      <a href="/new" class="inline-block text-lg text-white bg-indigo-600 hover:bg-indigo-500 py-2 px-6 rounded-lg shadow-lg transition-all">Créer un nouvel article</a>
+    </div>
+
+    <!-- Tableau des articles -->
+    <div class="overflow-hidden bg-white shadow-lg rounded-lg">
+      <table class="min-w-full table-auto">
+        <thead class="bg-indigo-600 text-white">
+          <tr>
+            <th class="px-6 py-3 text-left text-sm font-medium">ID</th>
+            <th class="px-6 py-3 text-left text-sm font-medium">Titre</th>
+            <th class="px-6 py-3 text-left text-sm font-medium">Contenu</th>
+            <th class="px-6 py-3 text-left text-sm font-medium">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% articles.each do |article| %>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-sm text-gray-800"><%= article["id"] %></td>
+              <td class="px-6 py-4 text-sm text-gray-800"><%= article["title"] %></td>
+              <td class="px-6 py-4 text-sm text-gray-800"><%= article["content"] %></td>
+              <td class="px-6 py-4 text-sm">
+                <div class="flex space-x-2">
+                  <a href="/edit/<%= article["id"] %>" class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-1 px-3 rounded-md transition-all">Modifier</a>
+                  <a href="/article/<%= article["id"] %>" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-1 px-3 rounded-md transition-all">Voir</a>
+                  <form action="/delete/<%= article["id"] %>" method="post">
+                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-3 rounded-md transition-all">Supprimer</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white bg-opacity-80 py-4 mt-10">
+    <div class="container mx-auto text-center text-gray-700">
+      <p>&copy; <%= Time.now.year %> Mon Blog. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
